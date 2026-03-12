@@ -2,10 +2,11 @@ import { Component, Output, EventEmitter } from '@angular/core';
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {FormsModule} from '@angular/forms';
+import {MatButtonModule} from '@angular/material/button';
 
 @Component({
   selector: 'app-child2',
-  imports: [MatFormFieldModule, MatInputModule, FormsModule],
+  imports: [MatFormFieldModule, MatInputModule, FormsModule, MatButtonModule],
   templateUrl: './child2.html',
   styleUrl: './child2.css',
 })
@@ -15,5 +16,10 @@ export class Child2 {
 
   sendDataToParent(data: string){
     this.mEvent.emit(data)
+  }
+
+  resetfun(){
+    this.childInput = '';
+    this.mEvent.emit(this.childInput);
   }
 }
